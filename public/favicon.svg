@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KantinKu">
+  <rect width="64" height="64" rx="15" fill="#07543f"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M12 34h40c-1 11-9 18-20 18s-19-7-20-18Z"/>
+    <path d="M24 54h16M22 25c5-5-4-6 0-12m10 12c5-5-4-6 0-12m10 12c5-5-4-6 0-12"/>
+  </g>
+</svg>
