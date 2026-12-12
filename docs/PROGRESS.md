@@ -16,7 +16,11 @@ Pemeriksaan berikut dijalankan pada Windows dengan Node.js 22.18.0 menggunakan s
 | `npm run test` | 40 dari 40 uji unit lulus. |
 | `npm run test:api` | 9 dari 9 uji lulus, termasuk autentikasi, stok, pembatalan transaksi, pencadangan dan pemulihan. |
 
-Riwayat commit publik dapat diperiksa pada [branch utama KantinKu](https://github.com/stev-nano-nano/KantinKu/commits/main/).
+## Publikasi dan bukti untuk subbab 3.2
+
+Pada 12 Desember 2026 pukul 10.34.30 WIB, Git mencatat initial commit versi 0.8.0 atas nama Steven Ho dengan pesan `Initial release of KantinKu v0.8.0`. Push ke branch `main` berhasil. Sesudah push, `git rev-parse HEAD` dan `git ls-remote origin refs/heads/main` menghasilkan SHA yang sama, yaitu `4af977d9866f41290b6caf76c5c58ceb4ad37add`. GitHub mengaitkan author dengan akun `stev-nano-nano`. README mencatat Steven Ho dan Fandi Putra Yangama sebagai kontributor Anomali Team. [Initial commit di GitHub](https://github.com/stev-nano-nano/KantinKu/commit/4af977d9866f41290b6caf76c5c58ceb4ad37add)
+
+Clone baru dari GitHub menghasilkan SHA yang sama. Instalasi dari lockfile, build, lint, 40 uji unit dan 9 uji API lulus kembali pada clone tersebut. Pemeriksaan jalan aplikasi pada salinan bersih juga memperoleh respons HTTP 200 dari halaman React dan API yang mengembalikan dua stan demo. Publikasi ini mencakup source code dan dokumentasi. [Riwayat branch utama](https://github.com/stev-nano-nano/KantinKu/commits/main/)
 
 ## 11 Desember 2026 · Persiapan Alwaysdata
 

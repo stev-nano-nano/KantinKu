@@ -1,10 +1,11 @@
 # Changelog — KantinKu
 
-## 12 Desember 2026 · Penyiapan repository GitHub untuk 0.8.0
+## 12 Desember 2026 · Publikasi source code 0.8.0 di GitHub
 
 - Menginisialisasi Git pada branch `main` dan menyiapkan repository publik [stev-nano-nano/KantinKu](https://github.com/stev-nano-nano/KantinKu). Riwayat versi sebelum inisialisasi tetap mengacu pada catatan pengembangan.
 - Merapikan README untuk instalasi dari hasil clone, inisialisasi database, penggunaan, pengujian, dan atribusi kepada Steven Ho serta Fandi Putra Yangama dari Anomali Team. Asal ilustrasi dan penggunaan Codex tetap didokumentasikan.
 - Memperluas pengecualian Git untuk kredensial, ekspor data, cache, dan laporan uji mentah. Tautan Figma internal disimpan bersama bahan desain lokal. Hasil pemeriksaan berkas dan verifikasi instalasi tersedia di [PROGRESS](PROGRESS.md).
+- Mengunggah [initial commit `4af977d`](https://github.com/stev-nano-nano/KantinKu/commit/4af977d9866f41290b6caf76c5c58ceb4ad37add) ke `main`. GitHub mengaitkannya dengan akun Steven Ho. Instalasi, build, lint, 40 uji unit dan 9 uji API berhasil dijalankan kembali dari clone repository publik.
 
 ## 11 Desember 2026 · Persiapan hosting Alwaysdata untuk 0.8.0
 
