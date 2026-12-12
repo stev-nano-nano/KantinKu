@@ -23,8 +23,7 @@
   .topbar { @apply border-b border-border bg-white; }
   .header-inner { @apply flex items-center justify-between gap-4; }
   .header-inner { min-height: 72px; }
-  .brand { @apply inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight; }
-  .brand-icon { @apply grid size-9 place-items-center rounded-xl bg-primary text-white; }
+  .brand { @apply inline-flex shrink-0 items-center; }
   .primary-nav, .rail nav { @apply flex items-center gap-1; }
   .primary-nav a, .rail nav a { @apply rounded-lg px-4 py-2.5 text-sm font-semibold text-muted hover:bg-page; }
   .primary-nav a.active, .rail nav a.active { @apply bg-soft text-primary; }
@@ -58,7 +57,6 @@
   footer { @apply border-t border-border bg-white; }
   .site-footer { @apply bg-white text-muted; }
   .footer-grid { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr; gap: clamp(1.25rem, 5vw, 5rem); padding-block: 2.5rem; }
-  .footer-brand .brand { color: var(--color-ink); }
   .footer-brand p { max-width: 34ch; margin-top: .8rem; line-height: 1.6; font-size: .92rem; }
   .footer-grid nav { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
   .footer-grid nav h2 { color: var(--color-ink); font-size: .95rem; margin-bottom: .3rem; }

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { Eye, EyeOff, Soup } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useApp } from '../app/context'
+import { BrandLogo } from '../components/Brand'
 
 function Password({ name, label, fresh }: { name: string; label: string; fresh: boolean }) {
   const [show, setShow] = useState(false)
@@ -41,7 +42,7 @@ export function Auth({ signup = false, admin = false }: { signup?: boolean; admi
     } finally { setBusy(false) }
   }
   return <div className="auth-bg"><form className="auth-card form-grid" onSubmit={submit} noValidate>
-    <span className="brand-icon"><Soup /></span>
+    <BrandLogo />
     <h1>{admin ? 'Masuk Administrator' : signup ? 'Daftar akun KantinKu' : 'Masuk ke KantinKu'}</h1>
     {params.get('order') && !signup && <p className="confirmation">Silakan masuk menggunakan akun mahasiswa untuk melakukan pemesanan.</p>}
     {!admin && <label>Jenis akun<select name="role" value={role} onChange={e => setRole(e.target.value === 'seller' ? 'seller' : 'student')}>

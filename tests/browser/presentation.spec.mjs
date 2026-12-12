@@ -46,7 +46,13 @@ test('Tampilan publik · footer, favicon, tautan lama, katalog dan navigasi keyb
   }
   const iconPath = await page.locator('link[rel="icon"]').getAttribute('href')
   const icon = await page.request.get(iconPath)
-  expect(icon.headers()['content-type']).toContain('image/svg+xml')
+  expect(icon.headers()['content-type']).toContain('image/png')
+  const brandImages = page.getByRole('link', { name: 'KantinKu, beranda' }).getByRole('img', { name: 'KantinKu' })
+  await expect(brandImages).toHaveCount(2)
+  for (const image of await brandImages.all()) {
+    await expect(image).toHaveAttribute('src', iconPath)
+    await expect(image).toHaveJSProperty('naturalWidth', 73)
+  }
   await expect(page.locator('footer')).toContainText('© ' + new Date().getFullYear() + ' KantinKu.')
   const footer = page.getByRole('contentinfo')
   for (const [label, path] of [['Masuk','/login'], ['Daftar','/register'], ['Beranda','/'], ['Menu Kantin','/menu']]) {

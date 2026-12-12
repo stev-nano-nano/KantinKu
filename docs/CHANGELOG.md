@@ -1,5 +1,9 @@
 # Changelog — KantinKu
 
+## 12 Desember 2026 · Pembaruan logo lokal
+
+Logo PNG dari tim menggantikan ikon lama di header, footer publik, menu samping, halaman akun, dan tab peramban. Berkas yang sama disertakan dalam paket distribusi. Build, lint, dan enam pengujian tampilan publik serta privat di Chrome lulus pada ukuran desktop, tablet, dan ponsel.
+
 ## 12 Desember 2026 · Publikasi source code 0.8.0 di GitHub
 
 - Menginisialisasi Git pada branch `main` dan menyiapkan repository publik [stev-nano-nano/KantinKu](https://github.com/stev-nano-nano/KantinKu). Riwayat versi sebelum inisialisasi tetap mengacu pada catatan pengembangan.
