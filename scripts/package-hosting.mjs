@@ -19,7 +19,7 @@ for (const entry of Object.values(manifest)) {
 if (!manifest['index.html']?.isEntry) throw new Error('Build React belum lengkap.')
 const files = [
   'dist/index.html', 'dist/kantinku-logo.png', ...assets,
-  ...['start', 'config', 'app', 'auth', 'security', 'database', 'maintenance', 'catalog', 'read-model', 'orders'].map(name => 'server/' + name + '.mjs'),
+  ...['start', 'config', 'app', 'auth', 'security', 'database', 'demo-catalog', 'maintenance', 'catalog', 'read-model', 'orders'].map(name => 'server/' + name + '.mjs'),
   'server/migrations/001-initial.sql'
 ]
 const runtime = {

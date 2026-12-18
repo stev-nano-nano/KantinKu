@@ -37,7 +37,7 @@ test('RECOVERY · dua proses server, keranjang lintas sesi, transaksi, backup ak
   const db=openDatabase(file)
   try {
     transaction(db,()=>seed(db));transaction(db,()=>seed(db))
-    assert.equal(db.prepare('SELECT count(*) AS n FROM users').get().n,6)
+    assert.equal(db.prepare('SELECT count(*) AS n FROM users').get().n,10)
     await resetDatabase(db,file);assert.equal(db.prepare('SELECT count(*) AS n FROM orders').get().n,0)
     await restoreDatabase(db,file,copy)
     assert.equal(db.prepare('SELECT total FROM orders WHERE id=?').get(order[0]).total,30000)

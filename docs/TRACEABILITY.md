@@ -1,5 +1,9 @@
 # Requirement traceability matrix (RTM)
 
+## Katalog UAT · 18 Desember 2026
+
+FR-03 dan FR-04 mencakup pencarian menu, lima kategori, foto serta detail enam stan. FR-05 sampai FR-08 dan BR-03 sampai BR-06 mencakup stok kosong, keranjang dan checkout. FR-10, FR-11 dan BR-08 mencakup harga, stok dan kepemilikan menu setelah pengisian ulang. [Uji katalog dan pengisian ulang](../tests/api/demo-catalog.test.mjs) · [Pemeriksaan antarmuka](../tests/browser/presentation.spec.mjs) · [Hasil](PROGRESS.md)
+
 ## Verifikasi konfigurasi hosting · 11 Desember 2026
 
 FR-02 dan kontrol akses sesi diuji dengan origin HTTPS, proksi satu hop serta cookie produksi. Persistensi dan pemulihan diuji pada database terisolasi, termasuk pemisahan asal backup lokal dan hosting. [Pengujian hosting](../tests/api/hosting.test.mjs) · [Hasil aktual](evidence/testing/alwaysdata/) · [Prosedur operator](../DEPLOYMENT_GUIDE.md)

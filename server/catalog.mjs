@@ -28,8 +28,13 @@ export function saveMenu(db,actor,id,input) {
   return transaction(db,()=>{
     const stall=db.prepare('SELECT id FROM stalls WHERE sellerId=?').get(actor.id)
     ensure(stall,409,'Lengkapi profil stan sebelum mempublikasikan menu.')
-    ensure(db.prepare('SELECT 1 FROM categories WHERE name=?').get(input.category),400,'Kategori tidak tersedia.')
-    const at=now(), values=[input.name,input.description,input.category,input.price,input.stock,input.imagePath,+input.active]
+    const categoryQuery = db.prepare('SELECT name FROM categories WHERE name=?')
+    let category = categoryQuery.get(input.category)
+    // Forms opened before the UAT seed may still submit one of the previous labels.
+    if (!category && input.category === 'Makanan') category = categoryQuery.get('Makanan Berat')
+    if (!category && input.category === 'Camilan') category = categoryQuery.get('Makanan Ringan')
+    ensure(category,400,'Kategori tidak tersedia.')
+    const at=now(), values=[input.name,input.description,category.name,input.price,input.stock,input.imagePath,+input.active]
     if(id) {
       ensure(ownedMenu(db,actor,id).version===input.version,409,'Data menu berubah. Buka kembali formulir.')
       db.prepare('UPDATE menu_items SET name=?,description=?,category=?,price=?,stock=?,imagePath=?,active=?,version=version+1,updatedAt=? WHERE id=?').run(...values,at,id)

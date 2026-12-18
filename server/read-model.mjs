@@ -4,7 +4,7 @@ export function account(row) {
   return row ? { id:row.id, name:row.name, email:row.email, role:row.role, active:!!row.active } : null
 }
 export const menuQuery = `SELECT m.*, s.sellerId,s.name AS stallName,
-  (u.active AND s.active AND s.open AND m.active) AS orderable,
+  (u.active AND s.active AND s.open AND m.active AND m.stock>0) AS orderable,
   COALESCE((SELECT SUM(oi.quantity) FROM order_items oi JOIN orders o ON o.id=oi.orderId WHERE oi.menuId=m.id AND o.status='completed'),0) AS sold
   FROM menu_items m JOIN stalls s ON s.id=m.stallId JOIN users u ON u.id=s.sellerId`
 export function catalog(db, actor) {
@@ -37,7 +37,7 @@ export function recommendations(stalls, menu, day = Math.floor(Date.now() / 8640
 export function cartView(db, id) {
   const cart=db.prepare('SELECT * FROM carts WHERE studentId=?').get(id)
   const rows=db.prepare(`SELECT ci.menuId,ci.quantity,ci.note,m.price,m.stock,m.version,m.stallId,
-    (u.active AND s.active AND s.open AND m.active) AS orderable
+    (u.active AND s.active AND s.open AND m.active AND m.stock>0) AS orderable
     FROM cart_items ci JOIN menu_items m ON m.id=ci.menuId JOIN stalls s ON s.id=m.stallId JOIN users u ON u.id=s.sellerId
     WHERE ci.studentId=? ORDER BY ci.menuId`).all(id)
   return {studentId:id,revision:cart?.revision ?? '',pickupSlotId:cart?.pickupSlotId ?? '',

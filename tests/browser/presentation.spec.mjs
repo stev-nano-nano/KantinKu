@@ -1,5 +1,6 @@
 import { test, expect, loginForm, shot } from './fixture.mjs'
 import { client, login, menu } from '../api/helpers.mjs'
+import { demoStalls } from '../../server/demo-catalog.mjs'
 
 async function checkLayout(page, path) {
   await page.goto(path)
@@ -13,11 +14,41 @@ async function checkLayout(page, path) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true)
 }
 
+test('Katalog UAT · foto, pencarian, filter kategori dan detail enam stan', async ({ page }) => {
+  const cards = page.locator('.food-card')
+  await page.goto('/menu')
+  await expect(cards).toHaveCount(60)
+  const photos = await cards.locator('img').evaluateAll(images => Promise.all(images.map(async image => {
+    image.loading = 'eager'
+    await image.decode()
+    return image.currentSrc
+  })))
+  expect(new Set(photos).size).toBe(60)
+  const category = page.getByLabel('Kategori', { exact: true })
+  for (const label of ['Makanan Berat', 'Makanan Ringan', 'Minuman', 'Sarapan', 'Paket Hemat']) {
+    await category.selectOption(label)
+    await expect(cards.first()).toBeVisible()
+    for (const text of await cards.locator('small').allTextContents()) expect(text.startsWith(label + ' ·')).toBe(true)
+  }
+  await page.getByRole('searchbox').fill('katsu')
+  await expect(cards).toHaveCount(1)
+  await expect(cards).toContainText('Paket Chicken Katsu')
+  await page.goto('/stan')
+  await expect(cards).toHaveCount(6)
+  for (const stall of demoStalls) {
+    const card = cards.filter({ has: page.getByRole('heading', { name: stall.name, exact: true }) })
+    await expect(card.locator('img')).toHaveAttribute('src', new RegExp('/' + stall.id + '-'))
+    await card.getByRole('link', { name: 'Lihat stan' }).click()
+    await expect(page.locator('main h1')).toHaveText(stall.name)
+    await expect(cards).toHaveCount(10)
+    await expect(page.locator('main')).toContainText(stall.hours)
+    await page.goBack()
+  }
+})
+
 test('Etalase · menu unggulan mengikuti stok, foto cadangan, dan stan tutup', async ({ page, baseURL }) => {
   const foodSeller = client(baseURL)
-  const drinkSeller = client(baseURL)
   await login(foodSeller, 'seller')
-  await login(drinkSeller, 'seller', 'minuman@kantinku.test')
   const name = 'Mi kuah spesial hari ini'
   const id = await foodSeller('/seller/menu', 'POST', { ...menu, name, imagePath: 'mie' }, 201)
   await page.route('**/assets/mie-ayam-*.jpg', route => route.fulfill({status: 404}))
@@ -29,7 +60,9 @@ test('Etalase · menu unggulan mengikuti stok, foto cadangan, dan stan tutup', a
   const row = await foodSeller('/menu/' + id)
   await foodSeller('/seller/menu/' + id + '/stock', 'PATCH', { stock: 0, version: row.version })
   await expect(hero.locator('figcaption')).not.toHaveText(name, { timeout: 10000 })
-  for (const seller of [foodSeller, drinkSeller]) {
+  for (const { seller: owner } of demoStalls) {
+    const seller = client(baseURL)
+    await login(seller, 'seller', owner.email)
     const [stall] = await seller('/stalls')
     const { name, location, description, hours, imagePath, active } = stall
     await seller('/seller/stall', 'PUT', { name, location, description, hours, imagePath, active, open: false })

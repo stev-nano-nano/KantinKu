@@ -1,5 +1,12 @@
 # Changelog — KantinKu
 
+## 18 Desember 2026 · Katalog lokal untuk UAT
+
+- Memperluas data contoh dari 2 stan dan 4 menu menjadi 6 stan dengan 10 menu per stan. Dapur Pagi, Pojok Jajan, Mangkuk Hangat, dan Bekal Hemat masing-masing memiliki akun penjual sendiri.
+- Menyediakan lima kategori, harga Rp3.000–Rp28.000, dan tiga kondisi stok. Menu yang habis tetap muncul di katalog dengan status tidak dapat dipesan.
+- Menambahkan 57 ilustrasi menu dan 6 ilustrasi stan. Formulir penjual mengenali foto katalog saat menyimpan perubahan. Paket distribusi menyertakan data dan gambar baru.
+- Memeriksa pengisian ulang seed, alur tiga peran, dan pemuatan gambar pada tiga ukuran layar. [Hasil pemeriksaan](PROGRESS.md)
+
 ## 12 Desember 2026 · Pembaruan logo lokal
 
 Logo PNG dari tim menggantikan ikon lama di header, footer publik, menu samping, halaman akun, dan tab peramban. Berkas yang sama disertakan dalam paket distribusi. Build, lint, dan enam pengujian tampilan publik serta privat di Chrome lulus pada ukuran desktop, tablet, dan ponsel.

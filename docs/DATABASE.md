@@ -52,6 +52,6 @@ erDiagram
 
 ## Siklus data dan pemulihan
 
-Seed menambah empat akun fiktif, dua stan, empat menu, tiga kategori dan dua slot. Seed eksplisit idempoten. Startup database yang telah diinisialisasi mempertahankan perubahan stok, password, transaksi dan sesi. Checkout mempertahankan snapshot walau penjual kemudian mengganti nama, harga, foto, atau menonaktifkan menu.
+Seed menyediakan delapan akun fiktif, enam stan, 60 menu, lima kategori dan dua slot. [Data katalog](../server/demo-catalog.mjs) memakai ID tetap. Pada database lama, `npm run db:seed` melengkapi data, memperbarui foto bawaan dan menyesuaikan kategori kedua makanan awal. Label lama dipertahankan bila masih dipakai menu lain. Pengisian berulang mempertahankan perubahan stok, kata sandi, transaksi dan sesi. Checkout mempertahankan snapshot walau penjual kemudian mengganti nama, harga, foto, atau menonaktifkan menu.
 
 Backup memakai SQLite online backup sehingga snapshot konsisten saat database aktif. Restore memeriksa versi, integritas, FK dan ketersediaan tabel sumber, membuat backup pengaman, lalu mengganti isi dalam satu transaksi. Sesi dan penghitung login dikosongkan saat restore. Reset juga membuat backup pengaman sebelum mengisi ulang seed. Kedua operasi memerlukan konfirmasi. File cadangan mengandung hash akun dan data transaksi, sehingga perlu disimpan privat. [Perintah operasional](../README.md) · [Uji restart, backup dan restore](../tests/api/recovery.test.mjs)

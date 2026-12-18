@@ -41,7 +41,7 @@ Semua path pada tabel berada di bawah `/api`. Respons sukses memakai `{"data": .
 
 Akun publik berisi id, role, name, email dan active. Daftar pengguna penuh dan log aktivitas hanya untuk admin. Daftar transaksi mahasiswa terbatas pada pemilik, daftar penjual pada stannya. Pembacaan publik hanya menampilkan stan aktif dengan pemilik aktif dan menu aktif. Stan yang tutup tetap dapat dilihat. Item yang sebelumnya masuk keranjang tetap tersedia bagi pemilik keranjang untuk diperiksa atau dihapus.
 
-Kolom menu ialah name, description, category, price, stock, imagePath dan active. Nama, lokasi dan jam dibatasi 1–100 karakter, deskripsi 1–500, catatan maksimal 300. Email dinormalisasi dan unik. Password baru harus 8–128 karakter serta cocok dengan konfirmasi. Harga integer 0–100.000.000 dan stok integer 0–1.000.000. Kuantitas minimal 1 dan tidak dapat melebihi stok saat ini. Foto menerima kode aset lokal geprek/mie/teh atau data URL JPEG, PNG, WebP sesuai batas server. UI membatasi unggahan 350 KB. Body JSON dibatasi 520 KB. Objek validasi menolak field tambahan.
+Kolom menu ialah name, description, category, price, stock, imagePath dan active. Nama, lokasi dan jam dibatasi 1–100 karakter, deskripsi 1–500, catatan maksimal 300. Email dinormalisasi dan unik. Password baru harus 8–128 karakter serta cocok dengan konfirmasi. Harga integer 0–100.000.000 dan stok integer 0–1.000.000. Kuantitas minimal 1 dan tidak dapat melebihi stok saat ini. Foto menerima kode aset dari [katalog lokal](../server/demo-catalog.mjs) atau data URL JPEG, PNG, WebP sesuai batas server. UI membatasi unggahan 350 KB. Body JSON dibatasi 520 KB. Objek validasi menolak field tambahan.
 
 Contoh body konfirmasi pesanan setelah memilih jam ambil.
 

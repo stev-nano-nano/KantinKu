@@ -1,5 +1,21 @@
 # Progress — KantinKu
 
+## 18 Desember 2026 · Katalog UAT pada versi 0.8.0
+
+Katalog lokal berisi 6 stan, 6 akun penjual, dan 60 menu berbeda. Setiap stan memiliki 10 menu, termasuk 2 menu dengan stok 1–5 porsi dan 1 menu habis. Pada saat pemeriksaan, 54 menu bisa dipesan. Kategori terdiri atas 16 makanan berat, 11 makanan ringan, 11 minuman, 10 sarapan, dan 12 paket hemat.
+
+Sebelum pengisian, database lokal dicadangkan melalui SQLite. Pengisian kedua pada salinan uji menghasilkan nol perubahan. Pengisian pada database lokal menggunakan satu transaksi dengan pemeriksaan terhadap cadangan. Seluruh akun awal, satu pesanan, satu item keranjang, dan stok 13 porsi Nasi Ayam Geprek tetap tersimpan. Setelah database dibuka kembali, pemeriksaan integritas menghasilkan `ok` dan pemeriksaan kunci asing menghasilkan nol pelanggaran.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Build dan pemeriksaan tipe | Lulus melalui `npm run package:hosting`, termasuk `npm run build`. Arsip lokal memuat modul seed dan 66 gambar JPEG. Rollup melaporkan dua peringatan anotasi Zod. |
+| Lint dan uji unit | ESLint lulus dengan batas nol peringatan. Vitest lulus 40/40. |
+| API dan SQLite | Lulus 11/11, termasuk login enam penjual, kepemilikan stan, ketersediaan menu, pengisian ulang setelah transaksi, dan pemulihan data. |
+| Chrome | 30/30 eksekusi lulus pada lebar 1440, 768, dan 360 piksel. Cakupan meliputi pencarian, lima filter kategori, detail enam stan, foto, keranjang, konfirmasi lintas stan, perubahan harga dan stok. |
+| Pemeriksaan tambahan tiga peran | Pada database uji, penjual Pojok Jajan menyimpan profil, mengubah harga Dimsum Ayam menjadi Rp12.500 dan menaikkan stok dari 2 ke 3. Setelah mahasiswa membeli satu porsi, penjual dan administrator melihat stok 2. Foto katalog tetap sesuai. |
+
+Pengujian menggunakan database terpisah. UAT dengan responden masih menunggu pelaksanaan. [Seed](../server/demo-catalog.mjs) · [Uji API](../tests/api/demo-catalog.test.mjs) · [Uji katalog](../tests/browser/presentation.spec.mjs)
+
 ## 12 Desember 2026 · Pemeriksaan sebelum publikasi versi 0.8.0
 
 Tim menginisialisasi Git di direktori proyek pada branch `main`. GitHub melaporkan repository tujuan bersifat publik dan menggunakan branch utama `main`. Pemeriksaan awal dengan `git ls-remote` tidak menampilkan branch atau tag. Nama kontributor tim tercantum dalam README. Identitas Git khusus proyek memakai nama Steven Ho dan alamat noreply dari akun GitHub pemilik.

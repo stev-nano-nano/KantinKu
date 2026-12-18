@@ -1,6 +1,7 @@
 import { randomBytes, scrypt, scryptSync, timingSafeEqual, createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 import { z } from 'zod'
+import { demoImages } from './demo-catalog.mjs'
 
 export class Problem extends Error {
   constructor(status, message) { super(message); this.status = status }
@@ -28,7 +29,7 @@ export const nameField = z.string().trim().min(1).max(100)
 export const emailField = z.string().trim().toLowerCase().pipe(z.email()).pipe(z.string().max(254))
 export const passwordField = z.string().min(8).max(128)
 export const imageField = z.string().max(470000).refine(value =>
-  ['geprek','mie','teh'].includes(value) || /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$/.test(value), 'Gambar tidak valid.')
+  demoImages.has(value) || /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$/.test(value), 'Gambar tidak valid.')
 export function parse(schema, input) {
   const result = schema.safeParse(input)
   if (!result.success) {

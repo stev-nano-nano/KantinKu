@@ -9,6 +9,7 @@ import { createApplication } from '../../server/app.mjs'
 import { listenAddress, publicOrigin } from '../../server/config.mjs'
 import { openDatabase, backupDatabase, restoreDatabase, resetDatabase } from '../../server/database.mjs'
 import { matches } from '../../server/security.mjs'
+import { demoAccounts } from '../../server/demo-catalog.mjs'
 
 test('HOSTING · IP, HOST, PORT dan origin HTTPS', () => {
   assert.deepEqual(listenAddress({}), {host:'127.0.0.1',port:4173})
@@ -25,7 +26,7 @@ test('HOSTING · bootstrap privat, HTTPS via proxy, cookie, reset dan restore', 
   const file=join(dir,'demo.sqlite'), snapshot=join(dir,'snapshot.sqlite')
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const origin='https://kantinku.example', password=randomBytes(24).toString('hex')
-  const keys=['KANTINKU_ORIGIN','KANTINKU_ADMIN_PASSWORD','KANTINKU_STUDENT_PASSWORD','KANTINKU_SEJAHTERA_PASSWORD','KANTINKU_SEGAR_PASSWORD']
+  const keys=['KANTINKU_ORIGIN', ...demoAccounts.map(({ key }) => 'KANTINKU_' + key + '_PASSWORD')]
   const saved=new Map(keys.map(key=>[key,process.env[key]]))
   t.after(()=>{for(const [key,value] of saved) {if(value===undefined) delete process.env[key];else process.env[key]=value}})
   for(const key of keys) delete process.env[key]
@@ -45,13 +46,15 @@ test('HOSTING · bootstrap privat, HTTPS via proxy, cookie, reset dan restore', 
   const {db}=service
   try {
     assert.equal(db.prepare('PRAGMA journal_mode').get().journal_mode,'delete')
-    const users=db.prepare('SELECT role,passwordHash FROM users').all()
-    assert.equal(users.length,4)
-    for (const user of users) assert.equal(await matches('KantinDemo2026',user.passwordHash),false)
+    const credentials = db.prepare('SELECT id,passwordHash FROM users ORDER BY id')
+    const originalCredentials = credentials.all()
+    assert.equal(originalCredentials.length, 8)
+    for (const user of originalCredentials) assert.equal(await matches('KantinDemo2026',user.passwordHash),false)
     await backupDatabase(db,snapshot)
     await assert.rejects(()=>restoreDatabase(db,file,local),/Asal backup/)
     await resetDatabase(db,file)
     assert.equal(await matches(password,db.prepare("SELECT passwordHash FROM users WHERE role='admin'").get().passwordHash),true)
+    assert.deepEqual(credentials.all(), originalCredentials)
     await restoreDatabase(db,file,snapshot)
     const server=service.app.listen(0,'127.0.0.1')
     await once(server,'listening')

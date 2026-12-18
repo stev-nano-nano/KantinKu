@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useApp } from '../../app/context'
 import { Empty, Heading, SearchBox } from '../../components/Blocks'
 import { Dialog } from '../../components/Dialog'
-import { FoodImage } from '../../components/Food'
+import { FoodImage, PhotoOptions } from '../../components/Food'
 import { stockLabel } from '../../domain/commerce'
 import type { Food as MenuItem } from '../../data/api'
 import { readPhoto } from '../../lib/read-photo'
@@ -41,11 +41,12 @@ function Editor({ item, close }: { item: MenuItem | null; close: () => void }) {
   return <Dialog title={item ? 'Ubah menu' : 'Tambah menu'} close={close}><form className="form-grid" onSubmit={submit}>
     <label>Nama menu<input name="name" defaultValue={item?.name} required maxLength={100} /></label>
     <label>Deskripsi<textarea name="description" defaultValue={item?.description} required maxLength={500} /></label>
-    <label>Kategori<select name="category" defaultValue={item?.category ?? 'Makanan'}>{store.categories.map(c => <option key={c}>{c}</option>)}</select></label>
+    <label>Kategori<select name="category" defaultValue={item?.category ?? (store.categories.includes('Makanan Berat') ? 'Makanan Berat' : 'Makanan')}>{store.categories.map(c => <option key={c}>{c}</option>)}</select></label>
     <div className="twocol"><label>Harga (Rp)<input name="price" type="number" min="0" required defaultValue={item?.price} /></label>
     <label>Stok awal / saat ini<input name="stock" type="number" min="0" required defaultValue={item?.stock ?? 0} /></label></div>
     <label>Gambar menu<select disabled={busy} value={photo.startsWith('data:') ? 'unggahan' : photo} onChange={e => setPhoto(e.target.value)}>
-      <option value="geprek">Nasi ayam geprek</option><option value="mie">Mie ayam jamur</option><option value="teh">Es teh manis</option>{photo.startsWith('data:') && <option value="unggahan">Gambar unggahan</option>}
+      <PhotoOptions original={item?.imagePath} />
+      {photo.startsWith('data:') && <option value="unggahan">Gambar unggahan</option>}
     </select></label><label>Atau unggah foto (maks. 350 KB)<input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={e => void upload(e.target.files?.[0])} /></label>
     <label className="check"><input type="checkbox" name="active" defaultChecked={item?.active ?? true} />Tampilkan menu di katalog</label>
     {error && <p className="form-error" role="alert">{error}</p>}

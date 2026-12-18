@@ -66,7 +66,7 @@ node server/maintenance.mjs init
 unset KANTINKU_ADMIN_PASSWORD KANTINKU_STUDENT_PASSWORD KANTINKU_SEJAHTERA_PASSWORD KANTINKU_SEGAR_PASSWORD
 ```
 
-Periksa bahwa CLI menampilkan `Database siap` dengan path yang benar sebelum meneruskan. Hasil awal berisi dua stan, empat menu, dan akun fiktif. Login admin menggunakan `admin@kantinku.test` di `/admin/login`. Akun opsional menggunakan `mahasiswa@kantinku.test`, `penjual@kantinku.test` dan `minuman@kantinku.test`. Isikan password kedua penjual bila peserta akan memproses pesanan dari kedua stan contoh. Akun opsional dengan isian kosong mendapat rahasia acak internal. Peserta juga bisa mendaftar sebagai mahasiswa atau penjual baru. Simpan password operator di pengelola sandi. Situs berjalan tanpa variabel password setelah inisialisasi.
+Periksa bahwa CLI menampilkan `Database siap` dengan path yang benar sebelum meneruskan. Hasil awal berisi enam stan, 60 menu, dan delapan akun fiktif. Login admin menggunakan `admin@kantinku.test` di `/admin/login`. Untuk memakai akun Dapur Pagi, Pojok Jajan, Mangkuk Hangat, atau Bekal Hemat, ikuti pola input tersembunyi dan ekspor di atas sebelum perintah `init` dengan variabel `KANTINKU_PAGI_PASSWORD`, `KANTINKU_JAJAN_PASSWORD`, `KANTINKU_MANGKUK_PASSWORD`, atau `KANTINKU_HEMAT_PASSWORD`. Jalankan `unset` untuk variabel tersebut setelah inisialisasi. Akun opsional dengan isian kosong mendapat rahasia acak internal. [Daftar akun penjual](README.md#data-demo-dan-pemeliharaan)
 
 Untuk rilis pertama, aktifkan jalur program stabil:
 
@@ -98,7 +98,7 @@ Biarkan panel mengisi `IP` atau `HOST` serta `PORT`. Express mendahulukan `IP`, 
 
 ## 5. Pemeriksaan setelah situs diaktifkan
 
-- Buka alamat HTTPS, muat ulang langsung `/menu` dan `/admin/login`, lalu periksa foto. Pada alamat yang sama, `/api/stalls` menampilkan dua stan awal di instalasi baru.
+- Buka alamat HTTPS, muat ulang langsung `/menu` dan `/admin/login`, lalu periksa foto. Pada alamat yang sama, `/api/stalls` menampilkan enam stan awal di instalasi baru.
 - Uji login dan logout admin, kemudian gunakan dua sesi terpisah untuk penjual dan mahasiswa. Buat pesanan fiktif, selesaikan, dan cocokkan stok, riwayat dan dasbor. Periksa atribut cookie melalui panel penyimpanan browser.
 - Restart situs dari panel dan periksa kembali transaksi tersebut. Periksa log dan pemakaian RAM, CPU serta disk saat beberapa peserta aktif. Batas 96 MiB mengatur heap lama V8. Memori SQLite, operasi scrypt dan bagian proses lain juga menggunakan RAM.
 - Jika panel menunjukkan kegagalan startup, periksa versi Node, command, path database, izin direktori dan log di `$HOME/admin/logs`. Jika login ditolak meski password benar, cocokkan persis hostname HTTPS dengan `KANTINKU_ORIGIN` dan periksa bahwa akses melalui proksi situs.

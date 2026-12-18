@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useApp } from '../../app/context'
 import { Empty, Heading, SearchBox } from '../../components/Blocks'
-import { FoodImage } from '../../components/Food'
+import { FoodImage, PhotoOptions } from '../../components/Food'
 import { MenuCards } from '../../components/MenuCards'
 import { readPhoto } from '../../lib/read-photo'
 import { byIds, type Stall } from '../../data/api'
@@ -62,7 +62,10 @@ export function StallEditor() {
     <label>Deskripsi stan<textarea name="description" defaultValue={stall?.description} required maxLength={500} /></label>
     <label>Lokasi<input name="location" defaultValue={stall?.location} required maxLength={100} /></label>
     <label>Jam operasional<input name="hours" defaultValue={stall?.hours} required maxLength={100} /></label>
-    <label>Foto stan<select disabled={reading} value={photo} onChange={e => setPhoto(e.target.value)}><option value="geprek">Nasi ayam geprek</option><option value="mie">Mi ayam</option><option value="teh">Es teh</option>{photo.startsWith('data:') && <option value={photo}>Foto unggahan</option>}</select></label>
+    <label>Foto stan<select disabled={reading} value={photo} onChange={e => setPhoto(e.target.value)}>
+      <PhotoOptions original={stall?.imagePath} />
+      {photo.startsWith('data:') && <option value={photo}>Foto unggahan</option>}
+    </select></label>
     <label>Unggah foto stan<input type="file" disabled={reading} accept="image/jpeg,image/png,image/webp" onChange={e => void upload(e.target.files?.[0])} /></label>
     <label className="check"><input name="active" type="checkbox" defaultChecked={stall?.active ?? true} />Stan aktif di katalog</label>
     <label className="check"><input name="open" type="checkbox" defaultChecked={stall?.open ?? true} />Buka untuk pemesanan</label>

@@ -12,7 +12,7 @@ test('B–E · penjual baru, katalog, checkout, penyerahan, rekomendasi dan moni
     await seller.getByLabel('Jam operasional').fill('09.00–15.00 WIB')
     await seller.getByRole('button',{name:'Simpan profil stan'}).click()
     await seller.getByRole('link',{name:'Kelola menu stan'}).click()
-    for(const [name,category,price] of [['Soto Mira','Makanan','12000'],['Teh Mira','Minuman','4000']]){
+    for(const [name,category,price] of [['Soto Mira','Makanan Berat','12000'],['Teh Mira','Minuman','4000']]){
       await seller.getByRole('button',{name:'Tambah menu'}).click()
       const form=seller.getByRole('dialog')
       await form.getByLabel('Nama menu').fill(name);await form.getByLabel('Deskripsi').fill('Dibuat setiap pagi.')
@@ -38,7 +38,7 @@ test('B–E · penjual baru, katalog, checkout, penyerahan, rekomendasi dan moni
     await expect(student.getByRole('heading',{name:'Teh Mira'})).toBeVisible()
     await student.getByRole('link',{name:'Menu Kantin',exact:true}).click()
     await student.getByRole('searchbox').fill('Soto')
-    await student.getByLabel('Kategori',{exact:true}).selectOption('Makanan')
+    await student.getByLabel('Kategori',{exact:true}).selectOption('Makanan Berat')
     await student.getByLabel('Filter stan').selectOption({label:'Stan Bu Mira'})
     await student.getByLabel('Ketersediaan').selectOption('ada')
     await student.getByLabel('Urutkan').selectOption('low')
